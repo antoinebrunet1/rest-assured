@@ -2169,4 +2169,30 @@ class RequestSpecificationImpl implements FilterableRequestSpecification, Groovy
     return (filter instanceof OrderedFilter) ? ((OrderedFilter) filter).getOrder()
             : OrderedFilter.DEFAULT_PRECEDENCE
   }
+
+  private String getPrettyPrintBody() {
+    if (requestBody == null) {
+      return "Body is null.";
+    }
+
+    String prefix = "Body:\n";
+
+    if (requestBody instanceof String) {
+      return prefix + requestBody;
+    }
+
+    if (requestBody instanceof byte[]) {
+      return prefix + new String(requestBody);
+    }
+
+    if (requestBody instanceof File) {
+      return prefix + new FileInputStream(requestBody).getText();
+    }
+
+    if (requestBody instanceof InputStream) {
+      return prefix + new String(requestBody.readAllBytes(), StandardCharsets.UTF_8);
+    }
+
+    return requestBody.toString();
+  }
 }
